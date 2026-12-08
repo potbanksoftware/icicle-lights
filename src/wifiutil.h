@@ -1,4 +1,4 @@
-// Include your Wi-Fi credentials before this header
+// Include your Wi-Fi credentials before including this header
 
 #include <ESP8266WiFi.h>
 #include <ESPDateTime.h>
@@ -18,7 +18,7 @@ WiFiClient espClient;
 // -----------------------------------------------------------------------------
 
 const char *ntpServer = "pool.ntp.org";
-const long ntp_refresh_interval = 600000UL;  // 600000 milliseconds, 10 mins
+const long ntp_refresh_interval = 600000UL; // 600000 milliseconds, 10 mins
 
 void setupDateTime() {
 	// setup this after Wi-Fi connected
@@ -58,9 +58,11 @@ void wifiSetup() {
 	connect_error_count = 0;
 
 	// Connected!
-	Serial.printf("[WIFI] STATION Mode, SSID: %s, IP address: %s\r\n", WiFi.SSID().c_str(),
-				  WiFi.localIP().toString().c_str());
+	Serial.printf(
+		"[WIFI] STATION Mode, SSID: %s, IP address: %s\r\n",
+		WiFi.SSID().c_str(),
+		WiFi.localIP().toString().c_str()
+	);
 
 	setupDateTime();
-
 }

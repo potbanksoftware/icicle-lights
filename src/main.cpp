@@ -10,10 +10,9 @@
 
 unsigned long last_ntp_refresh;
 unsigned long last_draw;
-bool enabled = true;  // Controls whether the LEDs are on
+bool enabled = true; // Controls whether the LEDs are on
 
 AsyncWebServer server(80);
-
 
 void setup() {
 	// put your setup code here, to run once:
@@ -44,7 +43,6 @@ void setup() {
 	// } else {
 	// 	enabled = false;
 	// }
-
 }
 
 void loop() {
@@ -70,7 +68,6 @@ void loop() {
 			enabled = false;
 		}
 		// enabled = true;
-
 	}
 
 	if (millis() - last_draw >= DRAW_DELAY) {
@@ -81,6 +78,5 @@ void loop() {
 			FastLED.show();
 		}
 		last_draw = millis();
-
 	}
 }

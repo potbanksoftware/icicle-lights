@@ -5,7 +5,6 @@
 #define NUM_LEDS 48
 #define BTN_PIN D5
 
-
 #define MAX_BRIGHTNESS 255
 // #define MAX_BRIGHTNESS 50
 
@@ -31,11 +30,15 @@ void icicleSetup() {
 	FastLED.setBrightness(MAX_BRIGHTNESS);
 
 	clear();
-
 }
 
-
-void animate_icicle(int start_led, std::array<int, 6> icicle_order, std::array<CRGB, 6> colours, int show_start, int show_end) {
+void animate_icicle(
+	int start_led,
+	std::array<int, 6> icicle_order,
+	std::array<CRGB, 6> colours,
+	int show_start,
+	int show_end
+) {
 	if (show_start <= 0 && show_end >= 0) {
 		leds[start_led + icicle_order[0]] = colours[0];
 	} else {
@@ -69,92 +72,45 @@ void animate_icicle(int start_led, std::array<int, 6> icicle_order, std::array<C
 }
 
 class Icicle {
-	public:
-		std::array<CRGB, 6> colours;  // Colours of each icicle
-		std::array<int, 6> order;  // Order of LEDs in the string going down the icicle
-		int start_idx;
-		int end_idx;
+  public:
+	std::array<CRGB, 6> colours; // Colours of each icicle
+	std::array<int, 6> order;	 // Order of LEDs in the string going down the icicle
+	int start_idx;
+	int end_idx;
 
-		Icicle(std::array<CRGB, 6> colours, std::array<int, 6> order, int start_idx, int end_idx): 
-			colours(colours),
-			order(order),
-			start_idx(start_idx),
-			end_idx(end_idx)
- 		{}
-     		
+	Icicle(std::array<CRGB, 6> colours, std::array<int, 6> order, int start_idx, int end_idx)
+		: colours(colours), order(order), start_idx(start_idx), end_idx(end_idx) {}
 };
-
 
 std::array<CRGB, 6> icicle_1_colours = {CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red};
 std::array<CRGB, 6> icicle_2_colours = {CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green};
 std::array<CRGB, 6> icicle_3_colours = {CRGB::Blue, CRGB::Blue, CRGB::Blue, CRGB::Blue, CRGB::Blue, CRGB::Blue};
 std::array<CRGB, 6> icicle_4_colours = {CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal};
-std::array<CRGB, 6> icicle_5_colours = {CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow};
-std::array<CRGB, 6> icicle_6_colours = {CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple};
+std::array<CRGB, 6> icicle_5_colours =
+	{CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow, CRGB::Yellow};
+std::array<CRGB, 6> icicle_6_colours =
+	{CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple, CRGB::Purple};
 
 // TODO: actual colours etc
 std::array<CRGB, 6> icicle_7_colours = {CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red};
 std::array<CRGB, 6> icicle_8_colours = {CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal, CRGB::Teal};
 // std::array<CRGB, 6> icicle_8_colours = {CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green, CRGB::Green};
 
+Icicle icicle_1(icicle_1_colours, {5, 0, 4, 1, 3, 2}, -1, -1);
 
+Icicle icicle_2(icicle_2_colours, {0, 5, 1, 4, 2, 3}, 3, 3);
 
-Icicle icicle_1(
-	icicle_1_colours,
-	{5, 0, 4, 1, 3, 2},
-	-1,
-	-1
-);
+Icicle icicle_3(icicle_3_colours, {0, 5, 1, 4, 2, 3}, 1, 1);
 
-Icicle icicle_2(
-	icicle_2_colours,
-	{0, 5, 1, 4, 2, 3},
-	3,
-	3
-);
+Icicle icicle_4(icicle_4_colours, {0, 5, 1, 4, 2, 3}, 4, 4);
 
-Icicle icicle_3(
-	icicle_3_colours,
-	{0, 5, 1, 4, 2, 3},
-	1,
-	1
-);
+Icicle icicle_5(icicle_5_colours, {0, 5, 1, 4, 2, 3}, 2, 2);
 
-Icicle icicle_4(
-	icicle_4_colours,
-	{0, 5, 1, 4, 2, 3},
-	4,
-	4
-);
+Icicle icicle_6(icicle_6_colours, {0, 5, 1, 4, 2, 3}, 5, 5);
 
-Icicle icicle_5(
-	icicle_5_colours,
-	{0, 5, 1, 4, 2, 3},
-	2,
-	2
-);
+Icicle icicle_7(icicle_7_colours, {0, 5, 1, 4, 2, 3}, 6, 6); // 3, 3
 
-Icicle icicle_6(
-	icicle_6_colours,
-	{0, 5, 1, 4, 2, 3},
-	5,
-	5
-);
-
-Icicle icicle_7(
-	icicle_7_colours,
-	{0, 5, 1, 4, 2, 3},
-	6,
-	6
-);
-
-Icicle icicle_8(
-	icicle_8_colours,
-	{0, 5, 1, 4, 2, 3},
-	-2,
-	-2
-);
-
+Icicle icicle_8(icicle_8_colours, {0, 5, 1, 4, 2, 3}, -2, -2); // 3, 3
 
 void animate_icicle_1(int show_start, int show_end) {
 	animate_icicle(0, icicle_1.order, icicle_1.colours, show_start, show_end);
@@ -200,22 +156,21 @@ void animate_icicle_8(int show_start, int show_end) {
 
 void drawIcicles() {
 	INCR_ICICLE(icicle_1.start_idx, icicle_1.end_idx)
-		INCR_ICICLE(icicle_2.start_idx, icicle_2.end_idx)
-		INCR_ICICLE(icicle_3.start_idx, icicle_3.end_idx)
-		INCR_ICICLE(icicle_4.start_idx, icicle_4.end_idx)
-		INCR_ICICLE(icicle_5.start_idx, icicle_5.end_idx)
-		INCR_ICICLE(icicle_6.start_idx, icicle_6.end_idx)
-		INCR_ICICLE(icicle_7.start_idx, icicle_7.end_idx)
-		INCR_ICICLE(icicle_8.start_idx, icicle_8.end_idx)
+	INCR_ICICLE(icicle_2.start_idx, icicle_2.end_idx)
+	INCR_ICICLE(icicle_3.start_idx, icicle_3.end_idx)
+	INCR_ICICLE(icicle_4.start_idx, icicle_4.end_idx)
+	INCR_ICICLE(icicle_5.start_idx, icicle_5.end_idx)
+	INCR_ICICLE(icicle_6.start_idx, icicle_6.end_idx)
+	INCR_ICICLE(icicle_7.start_idx, icicle_7.end_idx)
+	INCR_ICICLE(icicle_8.start_idx, icicle_8.end_idx)
 
-		animate_icicle_1(icicle_1.start_idx, icicle_1.end_idx);
-		animate_icicle_2(icicle_2.start_idx, icicle_2.end_idx);
-		animate_icicle_3(icicle_3.start_idx, icicle_3.end_idx);
-		animate_icicle_4(icicle_4.start_idx, icicle_4.end_idx);
-		animate_icicle_5(icicle_5.start_idx, icicle_5.end_idx);
-		animate_icicle_6(icicle_6.start_idx, icicle_6.end_idx);
-		animate_icicle_7(icicle_7.start_idx, icicle_7.end_idx);
-		animate_icicle_8(icicle_8.start_idx, icicle_8.end_idx);
-		FastLED.show();
-
+	animate_icicle_1(icicle_1.start_idx, icicle_1.end_idx);
+	animate_icicle_2(icicle_2.start_idx, icicle_2.end_idx);
+	animate_icicle_3(icicle_3.start_idx, icicle_3.end_idx);
+	animate_icicle_4(icicle_4.start_idx, icicle_4.end_idx);
+	animate_icicle_5(icicle_5.start_idx, icicle_5.end_idx);
+	animate_icicle_6(icicle_6.start_idx, icicle_6.end_idx);
+	animate_icicle_7(icicle_7.start_idx, icicle_7.end_idx);
+	animate_icicle_8(icicle_8.start_idx, icicle_8.end_idx);
+	FastLED.show();
 }
