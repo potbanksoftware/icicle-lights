@@ -30,7 +30,7 @@ void setup() {
 	last_draw = millis() - DRAW_DELAY;
 
 	server.on("/", HTTP_GET, [](AsyncWebServerRequest *request) {
-		request->send(200, "text/plain", "D1 Mini Icicle Lights\n2022 Version\n");
+		request->send(200, "text/plain", "D1 Mini Icicle Lights\n2026 Version\n");
 	});
 
 	AsyncElegantOTA.begin(&server); // Start ElegantOTA
