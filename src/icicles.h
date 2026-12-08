@@ -106,7 +106,7 @@ void animate_icicle(
 			leds[start_led + icicle_order[7]] = CRGB::Black;
 		}
 	}
-	
+
 	if (ICICLE_LEDS > 8) {
 		if (show_start <= 8 && show_end >= 8) {
 			leds[start_led + icicle_order[8]] = colours[8];
@@ -147,19 +147,12 @@ std::array<CRGB, ICICLE_LEDS> icicle_8_colours =
 // CRGB::Green};
 
 Icicle icicle_1(icicle_1_colours, {5, 0, 4, 1, 3, 2}, -1, -1);
-
 Icicle icicle_2(icicle_2_colours, {0, 5, 1, 4, 2, 3}, 3, 3);
-
 Icicle icicle_3(icicle_3_colours, {0, 5, 1, 4, 2, 3}, 1, 1);
-
 Icicle icicle_4(icicle_4_colours, {0, 5, 1, 4, 2, 3}, 4, 4);
-
 Icicle icicle_5(icicle_5_colours, {0, 5, 1, 4, 2, 3}, 2, 2);
-
 Icicle icicle_6(icicle_6_colours, {0, 5, 1, 4, 2, 3}, 5, 5);
-
 Icicle icicle_7(icicle_7_colours, {0, 5, 1, 4, 2, 3}, 6, 6); // 3, 3
-
 Icicle icicle_8(icicle_8_colours, {0, 5, 1, 4, 2, 3}, -2, -2); // 3, 3
 
 void animate_icicle_1(int show_start, int show_end) {
